@@ -33,6 +33,7 @@ namespace BoulderLeaf::Graphics::DX12
 		blDX12ArrayBufferTranslationCache blArrayBufferTranslationCache;
 		blDX12ShaderCache mShaderCache;
 		blDX12ConstantBufferDescriptorHeapCache mConstantBufferDescriptorHeapCache;
+		blDX12ConstantBufferDescriptorHeapCacheV2 mConstantBufferDescriptorHeapCacheV2;
 		blDX12DescriptorHeapCache mDescriptorHeapCache;
 		blDX12MappedUploadBufferCache mMappedUploadBufferCache;
 		blDX12CompositeMeshGraftingCache mCompositeMeshGraftingCache;
@@ -43,6 +44,7 @@ namespace BoulderLeaf::Graphics::DX12
 		const blDX12ShaderCacheData& GetShaderCacheData(const blResourceHandleOfType<blShaderResource> resource);
 		const blDX12DescriptorHeapCacheData& GetDescriptorHeapCacheData(const blResourceHandleOfType<blArrayBufferResource> resource);
 		const blDX12ConstantBufferDescriptorHeapCacheData& GetConstantBufferDescriptorHeapCacheData(const blResourceHandleOfType<blConstantBufferResource> resource);
+		const blDX12ConstantBufferDescriptorHeapCacheDataV2& GetConstantBufferDescriptorHeapCacheDataV2(const blResourceHandleOfType<blConstantBufferResourceV2> resource);
 		const blDX12MappedUploadBufferCacheData& GetMappedUploadBufferCache(const blResourceHandleOfType<blArrayBufferResource> resource);
 		const blDX12CompositeMeshGraftingCacheData& GetCompositeMeshGraftingCache(const blResourceHandleOfType<blCompositeMeshResource> resource);
 	};

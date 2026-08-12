@@ -23,6 +23,16 @@ namespace BoulderLeaf::Graphics
 
 	}
 
+	void Headless::DrawMeshInstancedV2(const RenderMeshDataInstancedV2& renderData)
+	{
+
+	}
+
+	void Headless::DrawMeshInstancedV3(const RenderMeshDataInstancedV3& renderData)
+	{
+
+	}
+
 	void Headless::DrawCompositeMeshInstanced(const RenderCompositeMeshDataInstanced& renderData)
 	{
 

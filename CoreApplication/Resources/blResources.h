@@ -229,8 +229,6 @@ namespace BoulderLeaf
 		void Return(blResourceContainer& container);
 	};
 
-
-
 	struct blBaseResource
 	{
 		uint64_t mLocalStreamOffset;
@@ -240,6 +238,18 @@ namespace BoulderLeaf
 		blBaseResource(uint64_t mLocalStreamOffset);
 		blBaseResource(const blBaseResource& other) = delete;
 		blBaseResource(blBaseResource&& other) = delete;
+	};
+
+	struct blOpaqueResource : blBaseResource
+	{
+		blOpaqueResource();
+		blOpaqueResource(blResourceStream& stream, uint64_t length);
+
+		template<typename T>
+		T& Get() { *reinterpret_cast<T*>(this); }
+
+		template<typename T>
+		const T& Get() const { *reinterpret_cast<const T*>(this); }
 	};
 
 	struct blListResource : public blBaseResource

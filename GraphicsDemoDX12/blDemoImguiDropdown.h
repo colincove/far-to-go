@@ -19,7 +19,7 @@ namespace BoulderLeaf::Imgui
 		bool mIsOpen = true;
 
 	public:
-		blDemoImguiDropdown() = delete;
+		blDemoImguiDropdown();
 		blDemoImguiDropdown(const std::vector<std::string>& items, const std::string& windowName = "Dropdown", const std::string& label = "Select");
 
 		void SetPosition(const ImVec2& pos);

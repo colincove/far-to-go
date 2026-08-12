@@ -29,6 +29,20 @@ namespace BoulderLeaf::Graphics
 
 	};
 
+	struct blObject
+	{
+		Math::Matrix4x4 World = Math::Matrix4x4::Identity();
+	};
+
+	static const std::vector<BufferElementDescription> blObjectElementDescriptions =
+	{
+		{
+				"World",
+				BufferElementType::Matrix4x4,
+				BufferElementSemantic::None
+		}
+	};
+
 	struct blTerrainObjectConstants
 	{
 		Math::Matrix4x4 World = Math::Matrix4x4::Identity();

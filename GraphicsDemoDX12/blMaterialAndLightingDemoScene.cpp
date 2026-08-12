@@ -10,8 +10,7 @@
 namespace BoulderLeaf::Graphics
 {
 	blMaterialAndLightingDemoScene::blMaterialAndLightingDemoScene(API* graphicsAPI, Core::blWindow* window, blResourceContainer* resourceContainer)
-		: blDemoScene(graphicsAPI, window, resourceContainer), mCamera(1, 1000, 0.25f * PIf, window->AspectRatio()),
-		mMaterialDropdown(std::vector<std::string>{"Material 0", "Material 1", "Material 2"}, "MaterialSelector", "Material")
+		: blDemoScene(graphicsAPI, window, resourceContainer), mCamera(1, 1000, 0.25f * PIf, window->AspectRatio())
 	{
 		// create geosphere mesh resource
 		mGeosphereMesh = CreateGeosphereResource(resourceContainer,
@@ -21,42 +20,65 @@ namespace BoulderLeaf::Graphics
 
 		mSceneResource = resourceContainer->CreateResourceOfType<blSceneResource>(L"Scene");
 
-		// object constant buffer (per-object)
-		blResourceHandleOfType<blBufferDescriptionResource> constantBufferDesc = BufferDescriptionResource(
-			resourceContainer, { BufferFormat::BoulderLeaf, blStandardObjectConstantsDefinition::Description, 256 });
+		{
+			// object constant buffer (per-object)
+			blResourceHandleOfType<blBufferDescriptionResource> constantBufferDesc = BufferDescriptionResource(
+				resourceContainer, { BufferFormat::BoulderLeaf, blObjectElementDescriptions, 256 });
 
-		mObjectConstantBufferResource = CreateArrayBufferResource(
-			resourceContainer,
-			L"ObjectConstantBuffer",
-			constantBufferDesc.GetRef(),
-			sizeof(blStandardObjectConstants),
-			1
-		);
+			mObjectConstantBufferResource = CreateArrayBufferResource(
+				resourceContainer,
+				L"ObjectConstantBuffer",
+				constantBufferDesc.GetRef(),
+				sizeof(blObject),
+				1
+			);
 
-		mObjectConstantBufferListResource = resourceContainer->CreateHandleFromRefOfType(mObjectConstantBufferResource->mBufferResourceRef);
+			mObjectConstantBufferListResource = resourceContainer->CreateHandleFromRefOfType(mObjectConstantBufferResource->mBufferResourceRef);
+		}
 
-		// pass constant buffer
-		blResourceHandleOfType<blBufferDescriptionResource> passConstantBufferDesc = BufferDescriptionResource(
-			resourceContainer, { BufferFormat::BoulderLeaf, cbPassDescription, 256 });
+		{
+			blResourceHandleOfType<blBufferDescriptionResource> materialBufferDesc = BufferDescriptionResource(
+				resourceContainer, { BufferFormat::BoulderLeaf, blMaterialDataElementDescriptions, 256 });
 
-		mPassConstantBufferResource = CreateArrayBufferResource(
-			resourceContainer,
-			L"PassConstantBuffer",
-			passConstantBufferDesc.GetRef(),
-			sizeof(cbPass),
-			1
-		);
+			mMaterialConstantBufferResource = CreateArrayBufferResource(
+				resourceContainer,
+				L"MaterialConstantBuffer",
+				materialBufferDesc.GetRef(),
+				sizeof(blMaterialData),
+				100
+			);
 
-		mPassConstantBufferListResource = resourceContainer->CreateHandleFromRefOfType(mPassConstantBufferResource->mBufferResourceRef);
+			mMaterialConstantBufferListResource = resourceContainer->CreateHandleFromRefOfType(mMaterialConstantBufferResource->mBufferResourceRef);
+		}
+
+		{
+			// pass constant buffer
+			blResourceHandleOfType<blBufferDescriptionResource> passConstantBufferDesc = BufferDescriptionResource(
+				resourceContainer, { BufferFormat::BoulderLeaf, cbPassDescription, 256 });
+
+			mPassConstantBufferResource = CreateArrayBufferResource(
+				resourceContainer,
+				L"PassConstantBuffer",
+				passConstantBufferDesc.GetRef(),
+				sizeof(cbPass),
+				1
+			);
+
+			mPassConstantBufferListResource = resourceContainer->CreateHandleFromRefOfType(mPassConstantBufferResource->mBufferResourceRef);
+		}
 
 		// create shader/material and hook mesh
 		SetMeshAndShaderData(mGeosphereMesh);
 
 		// combine object and pass buffers into constant buffer resource used by draw
-		mDrawData.constantBuffers = resourceContainer->CreateResourceOfTypeWithDynamicSize<blConstantBufferResource>(
+		mDrawData.constantBuffers = resourceContainer->CreateResourceOfTypeWithDynamicSize<blConstantBufferResourceV2>(
 			L"MaterialAndLighting Constant Buffer",
-			mObjectConstantBufferResource.GetRef(),
-			std::vector<blResourceRefOfType<blArrayBufferResource>> { mPassConstantBufferResource.GetRef() }
+			std::vector<blConstantBufferResourceV2::ConstantBuffer>
+			{ 
+				{ mObjectConstantBufferResource.GetRef(), blConstantBufferResourceV2::Semantic::Instance },
+				{ mPassConstantBufferResource.GetRef(), blConstantBufferResourceV2::Semantic::Pass },
+				{ mMaterialConstantBufferResource.GetRef(), blConstantBufferResourceV2::Semantic::Material }
+			}
 		);
 
 		// initialize dropdown position/size based on viewport
@@ -78,11 +100,12 @@ namespace BoulderLeaf::Graphics
 		std::vector<blShader::Parameter> params =
 		{
 			{1, 0, 0, blShader::Parameter::ConstantBuffer},
-			{1, 1, 0, blShader::Parameter::ConstantBuffer}
+			{1, 1, 0, blShader::Parameter::ConstantBuffer},
+			{1, 2, 0, blShader::Parameter::ConstantBuffer}
 		};
 
 		// reuse existing shader name from other demos
-		const std::string shaderName = "graphics_dx12_terrain_demo";
+		const std::string shaderName = "graphics_dx12_material_and_lighting_demo_01";
 
 		blResourceHandleOfType<blShaderResource> handle =
 			container->CreateResourceOfTypeWithDynamicSize<blShaderResource>(
@@ -93,6 +116,7 @@ namespace BoulderLeaf::Graphics
 				vertexArrayBuffer.mDescriptionResourceRef
 			);
 
+		std::vector<std::string> dropdownOptions;
 		// create three identical material resources for selection
 		mMaterials.clear();
 		for (int i = 0; i < 3; ++i)
@@ -104,15 +128,13 @@ namespace BoulderLeaf::Graphics
 				handle.GetRef(),
 				true /*instanced*/
 			);
+			dropdownOptions.push_back("MaterialResource " + std::to_string(i));
 			mMaterials.push_back(mat);
 		}
 
-		// default to first material
-		if (!mMaterials.empty())
-		{
-			mMaterialResource = mMaterials[0];
-			mDrawData.material = mMaterialResource;
-		}
+		mMaterialDropdown = Imgui::blDemoImguiDropdown(
+			dropdownOptions, "MaterialSelector", "Material");
+
 		mDrawData.group = blRenderGroups::Default;
 	}
 
@@ -128,7 +150,7 @@ namespace BoulderLeaf::Graphics
 			mDrawData.material = mMaterials[selected];
 		}
 
-		//mGraphicsAPI->DrawMeshInstancedV2(mDrawData);
+		mGraphicsAPI->DrawMeshInstancedV3(mDrawData);
 	}
 
 	void blMaterialAndLightingDemoScene::Update(const Metrics::blTime& gameTime)
@@ -137,8 +159,40 @@ namespace BoulderLeaf::Graphics
 		mCamera.mTranslation = Math::Vector4::Point3D(0.660871327, -14.8207569, 13.4129944);
 		mCamera.LookAt(Math::Vector4::Point3D(0, 0, 0));
 
+		using namespace Math;
+		static float rotationSpeed = 0.5f; // radians per second
+		float deltaSeconds = gameTime.DeltaSeconds();
+		mTheta += gameTime.DeltaSeconds() * rotationSpeed;
+		mPhi += gameTime.DeltaSeconds() * rotationSpeed;
+		// Convert Spherical to Cartesian coordinates.
+		float x = mRadius * sinf(mPhi) * cosf(mTheta);
+		float z = mRadius * sinf(mPhi) * sinf(mTheta);
+		float y = mRadius * cosf(mPhi);
+
+		Vector4 pos = Vector4(x, y, z, 1.0f);
+
+
+		//Vector4 pos = Vector4::Point3D(5, 2, 2);
+		Vector4 target = Vector4::Zero();
+		Vector4 up = Vector4(0.0f, 1.0f, 0.0f, 0.0f);
+
+		const Matrix4x4 translate = Matrix4x4::TranslationMatrix(0, 0, 0);
+		const Matrix4x4 view = Matrix4x4::ViewMatrix(pos, target, up)/* * translate*/;
+		const Matrix4x4 world = Matrix4x4::TranslationMatrix(Vector3());
+		const Matrix4x4 proj = mCamera.GetProjectionMatrix();
+		const Matrix4x4 worldViewProj = world * view * proj;
+
+		for (int i = 0; i < mObjectConstantBufferListResource->mCount; ++i)
+		{
+			mObjectConstantBufferListResource->GetMutable<blObject>(i).World = world;
+		}
+
+		mObjectConstantBufferResource.MarkDirty();
+		mObjectConstantBufferListResource.MarkDirty();
+
 		cbPass& passData = mPassConstantBufferListResource->GetMutable<cbPass>(0);
 		passData = CalculatePassData(mCamera, gameTime);
+		passData.viewProj = view * proj;
 		mPassConstantBufferListResource.MarkDirty();
 		mPassConstantBufferResource.MarkDirty();
 

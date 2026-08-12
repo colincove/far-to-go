@@ -79,6 +79,8 @@ add_library(
 	RenderComponents/blMeshInstancedRenderComponent.h
 	RenderComponents/blMeshInstancedV2RenderComponent.cpp
 	RenderComponents/blMeshInstancedV2RenderComponent.h
+	RenderComponents/blMeshInstancedV3RenderComponent.cpp
+	RenderComponents/blMeshInstancedV3RenderComponent.h
 	RenderComponents/blCompositeMeshRenderComponent.cpp
 	RenderComponents/blCompositeMeshRenderComponent.h
 	RenderComponents/blCompositeMeshRenderWithPassConstantsRenderComponent.cpp
@@ -103,7 +105,9 @@ source_group("RenderComponents/Headers Files"
 	RenderComponents/blMeshRenderComponent.h
 	RenderComponents/blMeshInstancedRenderComponent.h
 	RenderComponents/blCompositeMeshRenderComponent.h
-	RenderComponents/blCompositeMeshRenderWithPassConstantsRenderComponent.h)
+	RenderComponents/blCompositeMeshRenderWithPassConstantsRenderComponent.h
+	RenderComponents/blMeshInstancedV2RenderComponent.h
+	RenderComponents/blMeshInstancedV3RenderComponent.h)
 
 source_group("RenderComponents/Source Files"
 	FILES 
@@ -111,7 +115,9 @@ source_group("RenderComponents/Source Files"
 	RenderComponents/blMeshRenderComponent.cpp
 	RenderComponents/blMeshInstancedRenderComponent.cpp
 	RenderComponents/blCompositeMeshRenderComponent.cpp
-	RenderComponents/blCompositeMeshRenderWithPassConstantsRenderComponent.cpp)
+	RenderComponents/blCompositeMeshRenderWithPassConstantsRenderComponent.cpp
+	RenderComponents/blMeshInstancedV2RenderComponent.cpp
+	RenderComponents/blMeshInstancedV3RenderComponent.cpp)
 
 target_include_directories(DX12
         INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}

@@ -297,6 +297,82 @@ namespace BoulderLeaf::Graphics::DX12
 
 namespace BoulderLeaf::Graphics::DX12
 {
+	blDX12ConstantBufferDescriptorHeapCacheV2::blDX12ConstantBufferDescriptorHeapCacheV2(
+		blDevice* device,
+		blDX12MappedUploadBufferCache* mappedUploadBufferCache,
+		blDX12ArrayBufferTranslationCache* arrayBufferTranslationCache)
+		: blDX12ResourceCacheTemplate(),
+		mDevice(device),
+		mMappedUploadBufferCache(mappedUploadBufferCache),
+		mArrayBufferTranslationCache(arrayBufferTranslationCache)
+	{
+
+	}
+
+	void blDX12ConstantBufferDescriptorHeapCacheV2::InitializeCacheTemplate(
+		const blResourceHandleOfType<blConstantBufferResourceV2> resource,
+		blDX12ConstantBufferDescriptorHeapCacheDataV2& cache)
+	{
+		blResourceContainer* container = resource.GetContainer();
+
+		cache.numberOfDescriptorsPerFrameResource = 0;
+
+		for (const blConstantBufferResourceV2::ConstantBuffer& cb : blListResource::ConstIterator<blConstantBufferResourceV2::ConstantBuffer>(&resource->mPassConstantBuffers))
+		{
+			blResourceHandleOfType<blArrayBufferResource> arrayBuffer = container->CreateHandleFromRefOfType<blArrayBufferResource>(cb.arrayRef);
+			blResourceHandleOfType<blListResource> buffer = container->CreateHandleFromRefOfType<blListResource>(arrayBuffer->mBufferResourceRef);
+			cache.numberOfDescriptorsPerFrameResource += buffer->mCount;
+			cache.constantBufferDescriptorHeapData.push_back({ cb.semantic, buffer->mCount, {} });
+		}
+
+		cache.descriptorHeap = std::make_unique<blConstantBufferDescriptorHeap>(
+			mDevice,
+			(UINT)(cache.numberOfDescriptorsPerFrameResource * Constants::FrameResourceCount),
+			std::wstring(resource.GetName()));
+		
+		CD3DX12_CPU_DESCRIPTOR_HANDLE cbvHandleStart =
+			CD3DX12_CPU_DESCRIPTOR_HANDLE(cache.descriptorHeap->GetDescriptorHeap()->GetCPUDescriptorHandleForHeapStart());
+
+		for (int frameResource = 0; frameResource < Constants::FrameResourceCount; ++frameResource)
+		{
+			CD3DX12_CPU_DESCRIPTOR_HANDLE frameResourceCbvHandle = cbvHandleStart;
+			frameResourceCbvHandle.Offset(mDevice->GetCbvSrvDescriptorSize() * 
+				frameResource * 
+				cache.numberOfDescriptorsPerFrameResource);
+
+			int i = 0;
+			for (const blConstantBufferResourceV2::ConstantBuffer& cb : blListResource::ConstIterator<blConstantBufferResourceV2::ConstantBuffer>(&resource->mPassConstantBuffers))
+			{
+				blResourceHandleOfType<blArrayBufferResource> arrayBuffer = container->CreateHandleFromRefOfType<blArrayBufferResource>(cb.arrayRef);
+				blResourceHandleOfType<blArrayBufferResource> dx12ArrayBuffer = GetDX12ArrayBufferResource(
+					mArrayBufferTranslationCache,
+					arrayBuffer);
+				blResourceHandleOfType<blListResource> dx12Buffer = container->CreateHandleFromRefOfType<blListResource>(dx12ArrayBuffer->mBufferResourceRef);
+				const blDX12MappedUploadBufferCacheData& instanceUploadBufferCache = mMappedUploadBufferCache->GetTypedCachedData(dx12ArrayBuffer);
+				const UINT bufferByteSize = Math::CalcConstantBufferByteSize(static_cast<UINT>(dx12Buffer->mElementSize));
+
+				cache.constantBufferDescriptorHeapData[i].semantic = cb.semantic;
+				cache.constantBufferDescriptorHeapData[i].cpuHandles[frameResource] = frameResourceCbvHandle;
+
+				for (int i = 0; i < dx12Buffer->mCount; ++i)
+				{
+					D3D12_CONSTANT_BUFFER_VIEW_DESC cbvDesc;
+					cbvDesc.BufferLocation = instanceUploadBufferCache.mUploadBuffer->GetBufferLocationForIndex(frameResource, i);
+					cbvDesc.SizeInBytes = bufferByteSize;
+					mDevice->GetDX12Device()->CreateConstantBufferView(
+						&cbvDesc,
+						frameResourceCbvHandle);
+					frameResourceCbvHandle.Offset(mDevice->GetCbvSrvDescriptorSize());
+				}
+
+				++i;
+			}
+		}
+	}
+}
+
+namespace BoulderLeaf::Graphics::DX12
+{
 	blDX12MappedUploadBufferCache::blDX12MappedUploadBufferCache(blDevice* device, blDX12ArrayBufferTranslationCache* arrayBufferTranslationCache)
 		: blDX12ResourceCacheTemplate(),
 		mDevice(device),

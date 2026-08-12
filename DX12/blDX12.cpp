@@ -90,6 +90,7 @@ namespace BoulderLeaf::Graphics::DX12
 		mMeshRenderComponent = std::make_unique <blMeshRenderComponent>(&mGlobalRenderData);
 		mMeshInstancedRenderComponent = std::make_unique<blMeshInstancedRenderComponent>(&mGlobalRenderData);
 		mMeshInstancedV2RenderComponent = std::make_unique<blMeshInstancedV2RenderComponent>(&mGlobalRenderData);
+		mMeshInstancedV3RenderComponent = std::make_unique<blMeshInstancedV3RenderComponent>(&mGlobalRenderData);
 		mCompositeMeshRenderComponent = std::make_unique<blCompositeMeshRenderComponent>(&mGlobalRenderData);
 		mDX12ImguiRenderComponent = std::make_shared<blDX12Imgui>(&mGlobalRenderData, mWindow);
 		mCompositeMeshRenderWithPassConstantsRenderComponent = std::make_unique<blCompositeMeshRenderWithPassConstantsRenderComponent>(&mGlobalRenderData);
@@ -100,6 +101,7 @@ namespace BoulderLeaf::Graphics::DX12
 			//mMeshRenderComponent.get(), //not functioning right now. 
 			mMeshInstancedRenderComponent.get(),
 			mMeshInstancedV2RenderComponent.get(),
+			mMeshInstancedV3RenderComponent.get(),
 			mDX12ImguiRenderComponent.get(),
 			mCompositeMeshRenderComponent.get(),
 			mCompositeMeshRenderWithPassConstantsRenderComponent.get()
@@ -200,13 +202,15 @@ namespace BoulderLeaf::Graphics::DX12
 		);
 
 		mGlobalRenderData.commandQueue->ExecuteCommandLists(
-			std::vector<blCommandList*> {
-				mMeshInstancedRenderComponent->GetCommandList(),
-				mDX12ImguiRenderComponent->GetCommandList(),
-				mCompositeMeshRenderComponent->GetCommandList(),
-				mCompositeMeshRenderWithPassConstantsRenderComponent->GetCommandList(),
-				mMeshInstancedV2RenderComponent->GetCommandList()
-			}
+			std::vector<blCommandList*> 
+		{
+			mMeshInstancedRenderComponent->GetCommandList(),
+			mDX12ImguiRenderComponent->GetCommandList(),
+			mCompositeMeshRenderComponent->GetCommandList(),
+			mCompositeMeshRenderWithPassConstantsRenderComponent->GetCommandList(),
+			mMeshInstancedV2RenderComponent->GetCommandList(),
+			mMeshInstancedV3RenderComponent->GetCommandList()
+		}
 		);
 
 		FrameData& frameData = mFrameData[mGlobalRenderData.globalRenderFrameContext->currentFrameResource];
@@ -249,6 +253,11 @@ namespace BoulderLeaf::Graphics::DX12
 	void blDX12::DrawMeshInstancedV2(const RenderMeshDataInstancedV2& renderData)
 	{
 		mMeshInstancedV2RenderComponent->Render(renderData);
+	}
+
+	void blDX12::DrawMeshInstancedV3(const RenderMeshDataInstancedV3& renderData)
+	{
+		mMeshInstancedV3RenderComponent->Render(renderData);
 	}
 
 	void blDX12::DrawCompositeMeshInstanced(const RenderCompositeMeshDataInstanced& renderData)

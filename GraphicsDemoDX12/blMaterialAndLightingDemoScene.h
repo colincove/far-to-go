@@ -5,6 +5,7 @@
 #include <RenderItems/blRenderItemMesh.h>
 #include <blVirtualCamera.h>
 #include <blDemoImguiDropdown.h>
+#include <blTime.h>
 
 namespace BoulderLeaf
 {
@@ -35,19 +36,28 @@ namespace BoulderLeaf::Graphics
 		blResourceHandleOfType<blIndexedMeshResource> mGeosphereMesh;
 		blResourceHandleOfType<blArrayBufferResource> mObjectConstantBufferResource;
 		blResourceHandleOfType<blListResource> mObjectConstantBufferListResource;
+		blResourceHandleOfType<blArrayBufferResource> mMaterialConstantBufferResource;
+		blResourceHandleOfType<blListResource> mMaterialConstantBufferListResource;
 		blResourceHandleOfType<blArrayBufferResource> mPassConstantBufferResource;
 		blResourceHandleOfType<blListResource> mPassConstantBufferListResource;
 
 		blResourceHandleOfType<blSceneResource> mSceneResource;
-		blResourceHandleOfType<blMaterialResource> mMaterialResource;
 		std::vector<blResourceHandleOfType<blMaterialResource>> mMaterials;
 
 		BoulderLeaf::Imgui::blDemoImguiDropdown mMaterialDropdown;
 
-		RenderMeshDataInstancedV2 mDrawData;
+		RenderMeshDataInstancedV3 mDrawData;
 		VirtualCamera mCamera;
 
 		void SetMeshAndShaderData(blResourceHandleOfType<blIndexedMeshResource> mesh);
+
+		Math::Matrix4x4 mProjMatrix = Matrix4x4::Identity();
+		Math::Matrix4x4 mWorld = Matrix4x4::Identity();
+	private:
+		float mTheta;
+		float mPhi;
+		float mRadius = 5.0f;
+		Metrics::blTime::time mTimeSinceLastChange;
 	public:
 		blMaterialAndLightingDemoScene(API* graphicsAPI, Core::blWindow* window, blResourceContainer* resourceContainer);
 		virtual void Draw() override;

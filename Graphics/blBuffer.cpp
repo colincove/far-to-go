@@ -373,4 +373,11 @@ namespace BoulderLeaf::Graphics
 	{
 
 	}
+
+	blConstantBufferResourceV2::blConstantBufferResourceV2(blResourceStream& stream,
+		std::vector<blConstantBufferResourceV2::ConstantBuffer> passConstantBuffers)
+		: mPassConstantBuffers(stream, passConstantBuffers.size(), passConstantBuffers.data())
+	{
+
+	}
 }

@@ -39,6 +39,14 @@ namespace BoulderLeaf::Graphics
 		blResourceHandleOfType<blConstantBufferResource> constantBuffers;
 	};
 
+	struct RenderMeshDataInstancedV3 : public RenderData
+	{
+		blResourceHandleOfType<blIndexedMeshResource> mesh;
+		blResourceHandleOfType<blMaterialResource> material;
+		// Consolidated constant buffer resource: contains instance buffer and pass constant buffers.
+		blResourceHandleOfType<blConstantBufferResourceV2> constantBuffers;
+	};
+
 	struct RenderCompositeMeshDataInstanced : public RenderData
 	{
 		//GPU buffer resource containing instance data. This is what is actually bound to the pipeline.

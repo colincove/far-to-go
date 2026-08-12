@@ -225,4 +225,25 @@ namespace BoulderLeaf::Graphics
 			blResourceRefOfType<blArrayBufferResource> instanceConstantBuffer,
 			std::vector<blResourceRefOfType<blArrayBufferResource>> passConstantBuffers);
 	};
+
+	struct blConstantBufferResourceV2 : blBaseResource
+	{
+		enum class Semantic
+		{
+			Material,
+			Instance,
+			Pass
+		};
+
+		struct ConstantBuffer
+		{
+			blResourceRefOfType<blArrayBufferResource> arrayRef;
+			Semantic semantic;
+		};
+
+		blListResource mPassConstantBuffers;
+
+		blConstantBufferResourceV2(blResourceStream& stream,
+			std::vector<ConstantBuffer> passConstantBuffers);
+	};
 }

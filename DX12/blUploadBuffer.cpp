@@ -19,6 +19,7 @@ namespace BoulderLeaf::Graphics::DX12
 		auto heapProp = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD);
 
 		const UINT size = GetTotalSize() * (mIsConstantBuffer ? Constants::FrameResourceCount : 1);
+		assert(size != 0);
 
 		auto desc = CD3DX12_RESOURCE_DESC::Buffer(size);
 

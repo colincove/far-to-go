@@ -146,9 +146,6 @@ namespace BoulderLeaf::Graphics
 		float y = mRadius * cosf(mPhi);
 
 		Vector4 pos = Vector4(x, y, z, 1.0f);
-
-
-		//Vector4 pos = Vector4::Point3D(5, 2, 2);
 		Vector4 target = Vector4::Zero();
 		Vector4 up = Vector4(0.0f, 1.0f, 0.0f, 0.0f);
 
@@ -166,7 +163,6 @@ namespace BoulderLeaf::Graphics
 		mObjectConstantBufferResource.MarkDirty();
 		mObjectConstantBufferListResource.MarkDirty();
 		
-		// We transpose the matrix here because the shader expects column-major matrices, but our math library uses row-major matrices. Transposing converts between these two conventions.
 		cbPass& passData = mPassConstantBufferListResource->GetMutable<cbPass>(0);
 		passData.view = worldViewProj;
 		mPassConstantBufferListResource.MarkDirty();

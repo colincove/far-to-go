@@ -1,35 +1,7 @@
-struct ObjectConstants
-{
-    float4x4 World;
-    float Scale;
-    uint Size;
-    float MinHeight;
-    float MaxHeight;
-    float4x4 WorldViewProj;
-    float4x4 WorldViewProjInverseTranspose;
-    uint matIndex;
-};
+#include "struct_pass_constants.hlsl"
+#include "struct_terrain_instance.hlsl"
 
-ConstantBuffer<ObjectConstants> gObjConstants : register(b0);
-
-struct PassConstants
-{
-    float4x4 gView;
-    float4x4 gInvView;
-    float4x4 gProj;
-    float4x4 gInvProj;
-    float4x4 gViewProj;
-    float4x4 gInvViewProj;
-    float3 gEyePosW;
-    float cbPerObjectPad1;
-    float2 gRenderTargetSize;
-    float2 gInvRenderTargetSize;
-    float gNearZ;
-    float gFarZ;
-    float gTotalTime;
-    float gDeltaTime;
-};
-
+ConstantBuffer<TerrainInstance> gObjConstants : register(b0);
 ConstantBuffer<PassConstants> gPassContants : register(b1);
 
 void VS(
@@ -52,7 +24,7 @@ void VS(
     uint rounded = round(devideForY);
     
     oPosH = float4(
-        (moduloResult) * gObjConstants.Scale,
+        moduloResult * gObjConstants.Scale,
         iHeight * scale,
         rounded * gObjConstants.Scale,
         1.0f);

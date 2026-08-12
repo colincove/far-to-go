@@ -4,6 +4,7 @@
 #include <Resources/blResources.h>
 #include <blUploadBuffer.h>
 #include <blDX12Shader.h>
+#include <array>
 
 namespace BoulderLeaf::Graphics
 {
@@ -166,6 +167,39 @@ namespace BoulderLeaf::Graphics::DX12
 	protected:
 		virtual void InitializeCacheTemplate(const blResourceHandleOfType<blConstantBufferResource> resource,
 			blDX12ConstantBufferDescriptorHeapCacheData& cache) override;
+	};
+}
+
+namespace BoulderLeaf::Graphics::DX12
+{
+	struct blDX12ConstantBufferDescriptorHeapCacheDataV2 : public blDX12ResourceCacheData
+	{
+		struct ConstantBufferDescriptorHeapData
+		{
+			blConstantBufferResourceV2::Semantic semantic;
+			uint32_t descriptorCountPerFrameResource;
+			std::array<CD3DX12_CPU_DESCRIPTOR_HANDLE, Constants::FrameResourceCount> cpuHandles;
+		};
+
+		uint32_t numberOfDescriptorsPerFrameResource;
+		std::unique_ptr<blConstantBufferDescriptorHeap> descriptorHeap;
+		std::vector<ConstantBufferDescriptorHeapData> constantBufferDescriptorHeapData;
+	};
+
+	class blDX12ConstantBufferDescriptorHeapCacheV2 : public blDX12ResourceCacheTemplate<blConstantBufferResourceV2, blDX12ConstantBufferDescriptorHeapCacheDataV2>
+	{
+	private:
+		blDevice* mDevice;
+		blDX12MappedUploadBufferCache* mMappedUploadBufferCache;
+		blDX12ArrayBufferTranslationCache* mArrayBufferTranslationCache;
+	public:
+		blDX12ConstantBufferDescriptorHeapCacheV2(
+			blDevice* device,
+			blDX12MappedUploadBufferCache* mappedUploadBufferCache,
+			blDX12ArrayBufferTranslationCache* arrayBufferTranslationCache);
+	protected:
+		virtual void InitializeCacheTemplate(const blResourceHandleOfType<blConstantBufferResourceV2> resource,
+			blDX12ConstantBufferDescriptorHeapCacheDataV2& cache) override;
 	};
 }
 

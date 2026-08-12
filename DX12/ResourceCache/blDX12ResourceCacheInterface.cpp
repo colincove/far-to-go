@@ -15,6 +15,7 @@ namespace BoulderLeaf::Graphics::DX12
 		mMappedUploadBufferCache(globalRenderData->device.get(), &blArrayBufferTranslationCache),
 		mDescriptorHeapCache(globalRenderData->device.get(), &mMappedUploadBufferCache, &blArrayBufferTranslationCache),
 		mConstantBufferDescriptorHeapCache(globalRenderData->device.get(), &mMappedUploadBufferCache, &blArrayBufferTranslationCache),
+		mConstantBufferDescriptorHeapCacheV2(globalRenderData->device.get(), &mMappedUploadBufferCache, &blArrayBufferTranslationCache),
 		mCompositeMeshGraftingCache()
 	{
 
@@ -38,6 +39,11 @@ namespace BoulderLeaf::Graphics::DX12
 	const blDX12ConstantBufferDescriptorHeapCacheData& blDX12ResourceCacheGlobalInterface::GetConstantBufferDescriptorHeapCacheData(const blResourceHandleOfType<blConstantBufferResource> resource)
 	{
 		return mConstantBufferDescriptorHeapCache.GetTypedCachedData(resource);
+	}
+
+	const blDX12ConstantBufferDescriptorHeapCacheDataV2& blDX12ResourceCacheGlobalInterface::GetConstantBufferDescriptorHeapCacheDataV2(const blResourceHandleOfType<blConstantBufferResourceV2> resource)
+	{
+		return mConstantBufferDescriptorHeapCacheV2.GetTypedCachedData(resource);
 	}
 
 	const blDX12MappedUploadBufferCacheData& blDX12ResourceCacheGlobalInterface::GetMappedUploadBufferCache(const blResourceHandleOfType<blArrayBufferResource> resource)

@@ -2,6 +2,12 @@
 
 namespace BoulderLeaf::Imgui
 {
+	blDemoImguiDropdown::blDemoImguiDropdown()
+		:blDemoImguiDropdown(std::vector<std::string>{})
+	{
+
+	}
+
 	blDemoImguiDropdown::blDemoImguiDropdown(const std::vector<std::string>& items, const std::string& windowName, const std::string& label)
 		: mItems(items), mSelectedIndex(0), mPosition(ImVec2(0, 0)), mSize(ImVec2(300, 100)), mId(windowName), mWindowName(windowName), mLabel(label)
 	{
@@ -25,7 +31,9 @@ namespace BoulderLeaf::Imgui
 	void blDemoImguiDropdown::SetSelected(int idx)
 	{
 		if (idx >= 0 && idx < static_cast<int>(mItems.size()))
+		{
 			mSelectedIndex = idx;
+		}
 	}
 
 	void blDemoImguiDropdown::DrawInline()

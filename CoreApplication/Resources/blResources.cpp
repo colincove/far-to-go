@@ -370,6 +370,16 @@ namespace BoulderLeaf
 	{
 	}
 
+	blOpaqueResource::blOpaqueResource()
+	{
+
+	}
+
+	blOpaqueResource::blOpaqueResource(blResourceStream& stream, uint64_t length)
+	{
+		stream.AllocateExplicit(length);
+	}
+
 	blListResource::blListResource(
 		blResourceStream& stream,
 		uint32_t count,
