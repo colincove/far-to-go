@@ -36,6 +36,8 @@ add_library(
 	blVertex.cpp
 	blRenderGroup.h
 	blRenderGroup.cpp
+	blGraphicsXmlParsing.cpp
+	blGraphicsXmlParsing.h
 	Deprecated/blMeshDeprecated.h
 	Deprecated/blMeshDeprecated.cpp
 	Natvis/blMeshStorageHeader.natvis

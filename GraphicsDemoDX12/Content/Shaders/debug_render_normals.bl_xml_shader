@@ -1,0 +1,10 @@
+<shader>
+	<name>graphics_dx12_material_and_lighting_demo</name>
+	<params>
+		<param></param>
+		<param></param>
+		<param></param>
+		<param></param>
+		<param></param>
+	</params>
+<shader>

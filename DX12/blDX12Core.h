@@ -31,6 +31,7 @@ namespace BoulderLeaf::Graphics::DX12
 	DXGI_FORMAT ConvertImageFormatToDXGIFormat(eImageFormat format);
 	D3D12_INPUT_CLASSIFICATION ConvertInputCassificationToD3D12InputClassification(eInputClassification format);
 	D3D12_INPUT_ELEMENT_DESC ConvertInputElementDescToD3D12InputElementDesc(const InputElementDesc& desc);
+	D3D_PRIMITIVE_TOPOLOGY ConvertTopologyTypeToD3DPrimitiveTopology(eTopologyType type);
 
 	struct Constants
 	{

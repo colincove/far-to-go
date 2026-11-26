@@ -53,3 +53,7 @@ install(TARGETS GraphicsDemoDX12 CONFIGURATIONS Debug DESTINATION Debug)
 bl_copy_configs_to_brinary_dir(
 	${CMAKE_CURRENT_SOURCE_DIR}/../Graphics/Config
 	${CMAKE_CURRENT_SOURCE_DIR}/Config)
+
+bl_copy_content_to_binary_dir(
+	${CMAKE_CURRENT_SOURCE_DIR}/Content
+	${CMAKE_CURRENT_SOURCE_DIR}/../Graphics/Content)

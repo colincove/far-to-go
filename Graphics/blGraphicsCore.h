@@ -24,6 +24,15 @@ namespace BoulderLeaf::Graphics
         UINT InstanceDataStepRate;
     };
 
+	enum class eTopologyType
+	{
+		TriangleList,
+		TriangleStrip,
+		LineList,
+		LineStrip,
+		PointList
+	};
+
     inline UINT EnforceByteStrideLength(UINT byteSize, UINT strideLength)
     {
 		// Example: Suppose byteSize = 300 that must be a multiple of 256.

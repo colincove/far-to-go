@@ -62,7 +62,7 @@ namespace BoulderLeaf::Graphics::DX12
 		mCommandList->SetGraphicsRootSignature(shaderCacheData.shaderData.RootSignature->GetRootSignature().Get());
 		mCommandList->IASetVertexBuffers(0, 1, &vertexBufferView);
 		mCommandList->IASetIndexBuffer(&indexBufferView);
-		mCommandList->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		mCommandList->IASetPrimitiveTopology(ConvertTopologyTypeToD3DPrimitiveTopology(renderData.topologyType));
 
 		mCommandList->SetPipelineState(shaderCacheData.shaderPSO->GetDX12PSO().Get());
 

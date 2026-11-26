@@ -6,6 +6,8 @@ add_library(
 	blWindow.cpp
 	blConfig.h
 	blConfig.cpp
+	blContent.h
+	blContent.cpp
 	Resources/blResources.cpp
 	Resources/blResourceHandle.cpp
 	Resources/blResources.h

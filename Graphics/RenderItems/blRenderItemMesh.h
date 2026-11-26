@@ -16,7 +16,7 @@ namespace BoulderLeaf::Graphics
 {
 	struct RenderMeshData : public RenderData
 	{
-		Math::Matrix4x4 transform;
+		Math::Matrix4x4 transform = Math::Matrix4x4::Identity();
 	};
 
 	struct RenderMeshDataInstanced : public RenderData
@@ -55,6 +55,7 @@ namespace BoulderLeaf::Graphics
 		blResourceHandleOfType<blMaterialResource> material;
 		BoulderLeaf::blResourceId submeshId;
 		size_t instance;
+
 	};
 
 	struct RenderCompositeMeshDataWithPassConstants : public RenderData

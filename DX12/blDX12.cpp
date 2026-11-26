@@ -205,11 +205,17 @@ namespace BoulderLeaf::Graphics::DX12
 			std::vector<blCommandList*> 
 		{
 			mMeshInstancedRenderComponent->GetCommandList(),
-			mDX12ImguiRenderComponent->GetCommandList(),
 			mCompositeMeshRenderComponent->GetCommandList(),
 			mCompositeMeshRenderWithPassConstantsRenderComponent->GetCommandList(),
 			mMeshInstancedV2RenderComponent->GetCommandList(),
 			mMeshInstancedV3RenderComponent->GetCommandList()
+		}
+		);
+
+		mGlobalRenderData.commandQueue->ExecuteCommandLists(
+			std::vector<blCommandList*>
+		{
+			mDX12ImguiRenderComponent->GetCommandList()
 		}
 		);
 

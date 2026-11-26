@@ -11,14 +11,23 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "hlsl", "hlsl", "{9BC3F847-2
 		hlsl\box_example_vs.hlsl = hlsl\box_example_vs.hlsl
 		hlsl\example_ps.hlsl = hlsl\example_ps.hlsl
 		hlsl\example_vs.hlsl = hlsl\example_vs.hlsl
+		hlsl\graphics_dx12_debug_points_ps.hlsl = hlsl\graphics_dx12_debug_points_ps.hlsl
+		hlsl\graphics_dx12_debug_points_vs.hlsl = hlsl\graphics_dx12_debug_points_vs.hlsl
 		hlsl\graphics_dx12_demoscene01_ps.hlsl = hlsl\graphics_dx12_demoscene01_ps.hlsl
 		hlsl\graphics_dx12_demoscene01_vs.hlsl = hlsl\graphics_dx12_demoscene01_vs.hlsl
+		hlsl\graphics_dx12_material_and_lighting_demo_01_ps.hlsl = hlsl\graphics_dx12_material_and_lighting_demo_01_ps.hlsl
+		hlsl\graphics_dx12_material_and_lighting_demo_01_vs.hlsl = hlsl\graphics_dx12_material_and_lighting_demo_01_vs.hlsl
 		hlsl\graphics_dx12_shapes_demo_ps.hlsl = hlsl\graphics_dx12_shapes_demo_ps.hlsl
 		hlsl\graphics_dx12_shapes_demo_vs.hlsl = hlsl\graphics_dx12_shapes_demo_vs.hlsl
 		hlsl\graphics_dx12_terrain_demo_ps.hlsl = hlsl\graphics_dx12_terrain_demo_ps.hlsl
 		hlsl\graphics_dx12_terrain_demo_vs.hlsl = hlsl\graphics_dx12_terrain_demo_vs.hlsl
 		shapes_example_ps.hlsl = shapes_example_ps.hlsl
 		shapes_example_vs.hlsl = shapes_example_vs.hlsl
+		hlsl\struct_bl_material.hlsl = hlsl\struct_bl_material.hlsl
+		hlsl\struct_bl_object.hlsl = hlsl\struct_bl_object.hlsl
+		hlsl\struct_pass_constants.hlsl = hlsl\struct_pass_constants.hlsl
+		hlsl\struct_standard_object.hlsl = hlsl\struct_standard_object.hlsl
+		hlsl\struct_terrain_instance.hlsl = hlsl\struct_terrain_instance.hlsl
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{B1EEEED6-3504-4D52-9CC4-C75FB49243F0}"

@@ -8,5 +8,6 @@ namespace BoulderLeaf::Graphics
 	struct RenderData
 	{
 		blRenderGroupId group = blRenderGroups::Default;
+		eTopologyType topologyType = eTopologyType::TriangleList;
 	};
 }

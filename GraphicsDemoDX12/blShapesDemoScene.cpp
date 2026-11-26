@@ -58,6 +58,7 @@ namespace BoulderLeaf::Graphics
 			RenderCompositeMeshDataInstanced
 			{
 				blRenderGroups::Default,
+				eTopologyType::TriangleList,
 				mObjectConstantBufferResource,
 				mCompositeMeshResource,
 				mMaterialResource,
@@ -67,6 +68,7 @@ namespace BoulderLeaf::Graphics
 			RenderCompositeMeshDataInstanced
 			{
 				blRenderGroups::Default,
+				eTopologyType::TriangleList,
 				mObjectConstantBufferResource,
 				mCompositeMeshResource,
 				mMaterialResource,
@@ -76,6 +78,7 @@ namespace BoulderLeaf::Graphics
 			RenderCompositeMeshDataInstanced
 			{
 				blRenderGroups::Default,
+				eTopologyType::TriangleList,
 				mObjectConstantBufferResource,
 				mCompositeMeshResource,
 				mMaterialResource,

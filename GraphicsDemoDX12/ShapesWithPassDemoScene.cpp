@@ -83,6 +83,7 @@ namespace BoulderLeaf::Graphics
 			RenderCompositeMeshDataWithPassConstants
 			{
 				blRenderGroups::Default,
+				eTopologyType::TriangleList,
 				mObjectConstantBufferResource,
 				mPassConstantBufferResource,
 				mCompositeMeshResource,
@@ -94,6 +95,7 @@ namespace BoulderLeaf::Graphics
 			RenderCompositeMeshDataWithPassConstants
 			{
 				blRenderGroups::Default,
+				eTopologyType::TriangleList,
 				mObjectConstantBufferResource,
 				mPassConstantBufferResource,
 				mCompositeMeshResource,
@@ -105,6 +107,7 @@ namespace BoulderLeaf::Graphics
 			RenderCompositeMeshDataWithPassConstants
 			{
 				blRenderGroups::Default,
+				eTopologyType::TriangleList,
 				mObjectConstantBufferResource,
 				mPassConstantBufferResource,
 				mCompositeMeshResource,

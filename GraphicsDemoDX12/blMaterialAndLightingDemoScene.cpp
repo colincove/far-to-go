@@ -6,6 +6,7 @@
 #include <blDX12.h>
 #include <imgui.h>
 #include <algorithm>
+#include <blGraphicsXmlParsing.h>
 
 namespace BoulderLeaf::Graphics
 {
@@ -15,7 +16,7 @@ namespace BoulderLeaf::Graphics
 		// create geosphere mesh resource
 		mGeosphereMesh = CreateGeosphereResource(resourceContainer,
 			2, // radius
-			1  // numSubdivisions
+			2  // numSubdivisions
 		);
 
 		mSceneResource = resourceContainer->CreateResourceOfType<blSceneResource>(L"Scene");
@@ -106,6 +107,9 @@ namespace BoulderLeaf::Graphics
 
 		// reuse existing shader name from other demos
 		const std::string shaderName = "graphics_dx12_material_and_lighting_demo_01";
+
+		blShader shader;
+		XmlParsing::ParseShader(shader, "Shaders/graphics_dx12_material_and_lighting_demo_01.bl_xml_shader");
 
 		blResourceHandleOfType<blShaderResource> handle =
 			container->CreateResourceOfTypeWithDynamicSize<blShaderResource>(

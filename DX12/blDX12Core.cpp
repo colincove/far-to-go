@@ -24,4 +24,23 @@ namespace BoulderLeaf::Graphics::DX12
 		d3dDesc.InstanceDataStepRate = desc.InstanceDataStepRate;
 		return d3dDesc;
 	}
+
+	D3D_PRIMITIVE_TOPOLOGY ConvertTopologyTypeToD3DPrimitiveTopology(eTopologyType type)
+	{
+		switch (type)
+		{
+		case eTopologyType::TriangleList:
+			return D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+		case eTopologyType::TriangleStrip:
+			return D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP;
+		case eTopologyType::LineList:
+			return D3D_PRIMITIVE_TOPOLOGY_LINELIST;
+		case eTopologyType::LineStrip:
+			return D3D_PRIMITIVE_TOPOLOGY_LINESTRIP;
+		case eTopologyType::PointList:
+			return D3D_PRIMITIVE_TOPOLOGY_POINTLIST;
+		default:
+			return D3D_PRIMITIVE_TOPOLOGY_UNDEFINED;
+		}
+	}
 }
