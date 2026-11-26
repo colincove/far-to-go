@@ -1,0 +1,5 @@
+table Shader {
+  name:string;
+}
+
+root_type Shader;
