@@ -129,6 +129,7 @@ target_include_directories(DX12
 		PUBLIC
 		./RenderComponents/
 		./RenderData/
+		../flatbuffers/include
         )
 
 target_link_libraries(DX12 PRIVATE

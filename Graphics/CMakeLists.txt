@@ -42,7 +42,9 @@ add_library(
 	Deprecated/blMeshDeprecated.cpp
 	Natvis/blMeshStorageHeader.natvis
 	Config/resourceManager.xml
-	Config.cmake)
+	Config.cmake
+	fbs/shader.fbs
+	fbs/fbs_generated/shader_generated.h)
 
 target_include_directories(Graphics
         INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}
@@ -56,6 +58,8 @@ target_include_directories(Graphics
 		PUBLIC
 		./Resources
 		./RenderItems
+		./fbs/fbs_generated
+		../flatbuffers/include
         )
 
 target_link_libraries(
@@ -91,6 +95,11 @@ source_group("Natvis"
 source_group("Config"
 	FILES 
 	Config/resourceManager.xml)
+
+source_group("Flatbuffers"
+	FILES 
+	fbs/shader.fbs
+	fbs/fbs_generated/shader_generated.h)
 
 #source_group("RenderItems/Sources Files" ./RenderItems)
 

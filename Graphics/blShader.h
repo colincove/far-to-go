@@ -3,6 +3,7 @@
 #include <vector>
 #include <Resources/blResources.h>
 #include <blBuffer.h>
+#include <fbs/fbs_generated/shader_generated.h>
 
 namespace BoulderLeaf::Graphics
 {

@@ -32,6 +32,13 @@ project(
 	"Far to Go" 
 	VERSION 0.0.1.0)
 
+# Windows headers define min and max as macros unless NOMINMAX is defined.
+# The max macro conflicts with std::numeric_limits<voffset_t>::max() in the
+# FlatBuffers header and produces MSVC warning C4003.
+if(WIN32)
+	add_compile_definitions(NOMINMAX)
+endif()
+
 enable_testing()
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/DirectXShaderCompiler/cmake/caches/PredefinedParams.cmake)

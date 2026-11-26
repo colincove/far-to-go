@@ -1,5 +1,7 @@
-table Shader {
+namespace BoulderLeaf.Graphics.Flatbuffers;
+
+table blShader {
   name:string;
 }
 
-root_type Shader;
+root_type blShader;
