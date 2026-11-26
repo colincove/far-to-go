@@ -80,6 +80,7 @@ add_subdirectory(imgui)
 add_subdirectory(Core)
 add_subdirectory(CoreApplication)
 add_subdirectory(CoreApplicationTests)
+add_subdirectory(flatbuffers)
 
 target_link_libraries(
 	FarToGo 
@@ -87,7 +88,8 @@ target_link_libraries(
 	Physics
 	Scripting
 	Graphics
-	RapidXML)
+	RapidXML
+	flatbuffers)
 
 target_include_directories(
 	FarToGo 
